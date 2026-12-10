@@ -8,7 +8,7 @@
 ![Status](https://img.shields.io/badge/status-concluído-success)
 
 Trabalho da disciplina de **Banco de Dados** — Instituto Federal Catarinense (IFC), Campus São Bento do Sul.
-Aluno: **Gabriel Caetano** · 2026
+Aluno: **Gabriel Caetano** · 2026 
 
 ---
 
