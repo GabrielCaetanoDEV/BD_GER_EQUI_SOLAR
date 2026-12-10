@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block titulo %}Produção dos técnicos{% endblock %}
+{% block conteudo %}
+<h1>Produção dos técnicos</h1>
+<p class="sub">Resultado da procedure <code>sp_relatorio_tecnico</code>.</p>
+
+<form class="filtros" method="get">
+    <div><label for="inicio">De</label><input id="inicio" name="inicio" type="date" value="{{ inicio.isoformat() }}"></div>
+    <div><label for="fim">Até</label><input id="fim" name="fim" type="date" value="{{ fim.isoformat() }}"></div>
+    <button type="submit">Gerar</button>
+</form>
+
+<div class="painel tabela-wrap">
+    <table class="responsiva">
+        <thead><tr>
+            <th>Técnico</th><th>Especialidade</th><th class="num">Atendimentos</th>
+            <th class="num">Prev.</th><th class="num">Corr.</th><th class="num">Insp.</th><th class="num">Faturado</th>
+        </tr></thead>
+        <tbody>
+        {% for l in linhas %}
+            <tr>
+                <td data-label="Técnico">{{ l.nome }}</td>
+                <td data-label="Especialidade">{{ l.especialidade }}</td>
+                <td data-label="Atendimentos" class="num">{{ l.atendimentos }}</td>
+                <td data-label="Preventivas" class="num">{{ l.preventivas or 0 }}</td>
+                <td data-label="Corretivas" class="num">{{ l.corretivas or 0 }}</td>
+                <td data-label="Inspeções" class="num">{{ l.inspecoes or 0 }}</td>
+                <td data-label="Faturado" class="num">{{ l.faturado|moeda }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

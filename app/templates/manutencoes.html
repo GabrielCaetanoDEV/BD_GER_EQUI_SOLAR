@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block titulo %}Manutenções{% endblock %}
+{% block conteudo %}
+<h1>Histórico de manutenções</h1>
+<p class="sub">Consulta à view <code>vw_historico_manutencao</code>.</p>
+
+<form class="filtros" method="get">
+    <div>
+        <label for="q">Cliente, nº de série ou técnico</label>
+        <input id="q" name="q" value="{{ q }}" placeholder="Ex.: Serra Azul">
+    </div>
+    <div>
+        <label for="tipo">Tipo</label>
+        <select id="tipo" name="tipo">
+            <option value="">Todos</option>
+            {% for t in tipos %}<option value="{{ t }}" {{ 'selected' if t == tipo }}>{{ t }}</option>{% endfor %}
+        </select>
+    </div>
+    <button type="submit">Buscar</button>
+    <a class="botao secundario" href="{{ url_for('nova_manutencao') }}">+ Registrar</a>
+</form>
+
+<div class="painel tabela-wrap">
+    <table class="responsiva">
+        <thead><tr>
+            <th>Data</th><th>Cliente / usina</th><th>Inversor</th><th>Técnico</th>
+            <th>Tipo</th><th>Relatório</th><th class="num">Custo</th><th></th>
+        </tr></thead>
+        <tbody>
+        {% for m in itens %}
+            <tr>
+                <td data-label="Data">{{ m.data_servico|data_br }}</td>
+                <td data-label="Cliente / usina">{{ m.cliente }}<br><small class="sub">{{ m.nome_usina }} · {{ m.cidade }}</small></td>
+                <td data-label="Inversor"><span class="mono">{{ m.numero_serie }}</span><br><small class="sub">{{ m.marca }} {{ m.modelo }}</small></td>
+                <td data-label="Técnico">{{ m.tecnico }}</td>
+                <td data-label="Tipo"><span class="tag {{ m.tipo }}">{{ m.tipo }}</span></td>
+                <td data-label="Relatório" class="relatorio">{{ m.relatorio }}</td>
+                <td data-label="Custo" class="num">{{ m.custo|moeda }}</td>
+                <td data-label="">
+                    <form method="post" action="{{ url_for('excluir_manutencao', id_manutencao=m.id_manutencao) }}"
+                          onsubmit="return confirm('Excluir a manutenção nº {{ m.id_manutencao }}?');">
+                        <button class="perigo" type="submit">Excluir</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="8" class="vazio">Nenhuma manutenção encontrada.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<nav class="paginacao">
+    {% if pagina > 1 %}
+        <a class="botao secundario" href="{{ url_for('lista_manutencoes', q=q, tipo=tipo, p=pagina-1) }}">← Anterior</a>
+    {% else %}<span></span>{% endif %}
+    <span class="sub">Página {{ pagina }}</span>
+    {% if tem_proxima %}
+        <a class="botao secundario" href="{{ url_for('lista_manutencoes', q=q, tipo=tipo, p=pagina+1) }}">Próxima →</a>
+    {% else %}<span></span>{% endif %}
+</nav>
+{% endblock %}

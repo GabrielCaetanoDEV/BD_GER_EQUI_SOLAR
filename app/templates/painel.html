@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block titulo %}Painel{% endblock %}
+{% block conteudo %}
+<h1>Painel geral</h1>
+<p class="sub">Dados das views <code>vw_resumo_cliente</code> e <code>vw_inversores_pendentes</code>.</p>
+
+<section class="kpis">
+    <div class="kpi"><span>Clientes</span><strong>{{ resumo|length }}</strong></div>
+    <div class="kpi"><span>Potência instalada</span><strong>{{ '%.1f'|format(total_kwp) }} kWp</strong></div>
+    <div class="kpi"><span>Inversores</span><strong>{{ total_inversores }}</strong></div>
+    <div class="kpi"><span>Visitas pendentes</span><strong>{{ pendentes|length }}</strong></div>
+</section>
+
+<div class="grade-2">
+    <section>
+        <h2>Clientes</h2>
+        <div class="painel tabela-wrap">
+            <table class="responsiva">
+                <thead><tr>
+                    <th>Cliente</th><th class="num">Usinas</th><th class="num">kWp</th>
+                    <th class="num">Inversores</th><th class="num">Gasto total</th>
+                </tr></thead>
+                <tbody>
+                {% for c in resumo %}
+                    <tr>
+                        <td data-label="Cliente"><a href="{{ url_for('cliente_detalhe', id_cliente=c.id_cliente) }}">{{ c.nome }}</a></td>
+                        <td data-label="Usinas" class="num">{{ c.qtd_usinas }}</td>
+                        <td data-label="kWp" class="num">{{ c.kwp_total }}</td>
+                        <td data-label="Inversores" class="num">{{ c.qtd_inversores }}</td>
+                        <td data-label="Gasto total" class="num">{{ c.gasto_total|moeda }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2>Últimos 12 meses por tipo</h2>
+        <div class="painel tabela-wrap">
+            <table class="responsiva">
+                <thead><tr><th>Tipo</th><th class="num">Qtd</th><th class="num">Total</th></tr></thead>
+                <tbody>
+                {% for t in por_tipo %}
+                    <tr>
+                        <td data-label="Tipo"><span class="tag {{ t.tipo }}">{{ t.tipo }}</span></td>
+                        <td data-label="Qtd" class="num">{{ t.qtd }}</td>
+                        <td data-label="Total" class="num">{{ t.total|moeda }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Precisam de visita (&gt; 365 dias)</h2>
+        <div class="painel tabela-wrap">
+            {% if pendentes %}
+            <table class="responsiva">
+                <thead><tr><th>Inversor</th><th>Cliente</th><th class="num">Dias</th></tr></thead>
+                <tbody>
+                {% for p in pendentes %}
+                    <tr>
+                        <td data-label="Inversor" class="mono">{{ p.numero_serie }}</td>
+                        <td data-label="Cliente">{{ p.cliente }}<br><small class="sub">{{ p.nome_usina }} · {{ p.cidade }}</small></td>
+                        <td data-label="Dias" class="num">{{ p.dias_sem_visita }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            {% else %}<p class="vazio">Nenhum inversor pendente.</p>{% endif %}
+        </div>
+    </section>
+</div>
+{% endblock %}

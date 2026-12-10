@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block titulo %}{{ c.nome }}{% endblock %}
+{% block conteudo %}
+<p><a href="{{ url_for('painel') }}">← Voltar</a></p>
+<h1>{{ c.nome }}</h1>
+<p class="sub">Telefone {{ c.telefone }} · cliente nº {{ c.id_cliente }}</p>
+
+<section class="kpis">
+    <div class="kpi"><span>Usinas</span><strong>{{ c.qtd_usinas }}</strong></div>
+    <div class="kpi"><span>Potência</span><strong>{{ c.kwp_total }} kWp</strong></div>
+    <div class="kpi"><span>Manutenções</span><strong>{{ c.qtd_manutencoes }}</strong></div>
+    <div class="kpi"><span>Gasto total</span><strong>{{ c.gasto_total|moeda }}</strong></div>
+</section>
+
+<h2>Usinas (entidade fraca: identificadas por cliente + nome)</h2>
+<div class="painel tabela-wrap">
+    <table class="responsiva">
+        <thead><tr><th>Usina</th><th>Cidade</th><th class="num">kWp</th><th class="num">Inversores</th><th></th></tr></thead>
+        <tbody>
+        {% for u in c.usinas %}
+            <tr>
+                <td data-label="Usina">{{ u.nome_usina }}</td>
+                <td data-label="Cidade">{{ u.cidade }}/{{ u.uf }}</td>
+                <td data-label="kWp" class="num">{{ u.potencia_instalada_kwp }}</td>
+                <td data-label="Inversores" class="num">{{ u.qtd_inversores }}</td>
+                <td data-label=""><a href="{{ url_for('lista_inversores', cidade=u.cidade) }}">ver inversores</a></td>
+            </tr>
+        {% else %}
+            <tr><td colspan="5" class="vazio">Cliente sem usinas.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,296 @@
+/* =========================================================================
+   Gerenciamento de Equipamentos Solares - folha de estilo
+   - mobile-first: o layout base é para celular; telas maiores ganham colunas
+   - sem framework: CSS puro, funciona em qualquer navegador moderno
+   - tema claro/escuro automático (prefers-color-scheme)
+   ========================================================================= */
+
+:root {
+    --bg: #f6f5f1;
+    --surface: #ffffff;
+    --surface-2: #f0eee8;
+    --text: #1f2328;
+    --muted: #5f6670;
+    --border: #dedad1;
+    --accent: #c77700;          /* âmbar "solar" */
+    --accent-ink: #ffffff;
+    --ok: #1f7a4d;
+    --ok-bg: #e3f4ea;
+    --warn: #8a5a00;
+    --warn-bg: #fdf0d5;
+    --err: #b42318;
+    --err-bg: #fde7e5;
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 2px 8px rgba(0, 0, 0, .04);
+    --gutter: clamp(16px, 4vw, 32px);
+    color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #15171a;
+        --surface: #1d2024;
+        --surface-2: #25292e;
+        --text: #e8e6e1;
+        --muted: #a0a6ad;
+        --border: #33383e;
+        --accent: #f2a43a;
+        --accent-ink: #1a1300;
+        --ok: #6fd3a0;
+        --ok-bg: #173327;
+        --warn: #f2c26b;
+        --warn-bg: #3a2e14;
+        --err: #ff8a80;
+        --err-bg: #3d1c1a;
+        --shadow: none;
+        color-scheme: dark;
+    }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+a { color: var(--accent); }
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-inline: var(--gutter);
+}
+
+/* ---------- Cabeçalho / navegação ---------- */
+.topo {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.topo .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    padding-block: 12px;
+}
+.marca {
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.marca .sol {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.menu {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;              /* no celular o menu rola de lado */
+    scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    width: calc(100% + 2 * var(--gutter));
+}
+.menu a {
+    white-space: nowrap;
+    padding: 8px 12px;
+    border-radius: 999px;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+}
+.menu a:hover { background: var(--surface-2); color: var(--text); }
+.menu a.ativo { background: var(--accent); color: var(--accent-ink); }
+
+@media (min-width: 760px) {
+    .menu { width: auto; margin: 0 0 0 auto; padding: 0; }
+}
+
+main { padding-block: 24px 48px; }
+
+h1 { font-size: clamp(1.35rem, 3vw, 1.75rem); margin: 0 0 4px; }
+h2 { font-size: 1.1rem; margin: 32px 0 12px; }
+.sub { color: var(--muted); margin: 0 0 20px; }
+
+/* ---------- Cartões de indicadores ---------- */
+.kpis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+@media (min-width: 760px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+}
+.kpi span { display: block; color: var(--muted); font-size: .85rem; }
+.kpi strong { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+
+.grade-2 { display: grid; gap: 0 24px; }
+@media (min-width: 960px) { .grade-2 { grid-template-columns: 3fr 2fr; } }
+
+/* ---------- Painéis e tabelas ---------- */
+.painel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.tabela-wrap { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 14px; text-align: left; vertical-align: top; }
+th {
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--muted);
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+}
+td { border-bottom: 1px solid var(--border); }
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .9em; }
+.relatorio { color: var(--muted); font-size: .88rem; max-width: 42ch; }
+
+/* Celular: cada linha da tabela vira um cartão (rótulo vem do data-label) */
+@media (max-width: 700px) {
+    table.responsiva thead { display: none; }
+    table.responsiva, table.responsiva tbody, table.responsiva tr, table.responsiva td { display: block; width: 100%; }
+    table.responsiva tr { padding: 10px 0; border-bottom: 1px solid var(--border); }
+    table.responsiva tr:last-child { border-bottom: 0; }
+    table.responsiva td {
+        border: 0;
+        padding: 4px 16px;
+        text-align: right;
+        overflow-wrap: anywhere;   /* textos longos quebram em vez de alargar a tela */
+    }
+    /* rótulo à esquerda, valor à direita (float evita que cada <span>/<small>
+       vire uma coluna separada, como aconteceria com flex) */
+    table.responsiva td::before {
+        content: attr(data-label);
+        float: left;
+        margin-right: 16px;
+        color: var(--muted);
+        font-size: .8rem;
+        text-align: left;
+    }
+    table.responsiva td::after { content: ""; display: block; clear: both; }
+    table.responsiva td[data-label=""]::before { display: none; }
+    table.responsiva td.relatorio { max-width: none; text-align: left; }
+    table.responsiva td.relatorio::before { float: none; display: block; }
+    .tabela-wrap { overflow-x: visible; }
+}
+
+/* ---------- Etiquetas ---------- */
+.tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 600;
+    background: var(--surface-2);
+    color: var(--muted);
+    white-space: nowrap;
+}
+.tag.ATIVO, .tag.PREVENTIVA { background: var(--ok-bg); color: var(--ok); }
+.tag.EM_MANUTENCAO, .tag.INSPECAO { background: var(--warn-bg); color: var(--warn); }
+.tag.DESATIVADO, .tag.CORRETIVA { background: var(--err-bg); color: var(--err); }
+
+/* ---------- Formulários ---------- */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    align-items: end;
+}
+.filtros > * { flex: 1 1 180px; }
+.filtros button { flex: 0 0 auto; }
+
+label { display: block; font-size: .85rem; color: var(--muted); margin-bottom: 4px; }
+
+input, select, textarea, button {
+    font: inherit;
+    width: 100%;
+    padding: 10px 12px;
+    min-height: 44px;              /* alvo de toque confortável */
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+}
+textarea { min-height: 110px; resize: vertical; }
+input:focus, select:focus, textarea:focus, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+button, .botao {
+    width: auto;
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: 0;
+    font-weight: 600;
+    cursor: pointer;
+    padding-inline: 18px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    min-height: 44px;
+}
+button:hover, .botao:hover { filter: brightness(1.07); }
+.botao.secundario { background: var(--surface-2); color: var(--text); }
+button.perigo {
+    background: transparent;
+    color: var(--err);
+    border: 1px solid currentColor;
+    min-height: 32px;
+    padding: 2px 10px;
+    font-size: .8rem;
+}
+
+.form-grade {
+    display: grid;
+    gap: 14px;
+    padding: 20px;
+}
+@media (min-width: 700px) {
+    .form-grade { grid-template-columns: 1fr 1fr; }
+    .form-grade .inteiro { grid-column: 1 / -1; }
+}
+.acoes { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ---------- Mensagens ---------- */
+.msg { padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; }
+.msg.ok { background: var(--ok-bg); color: var(--ok); }
+.msg.erro { background: var(--err-bg); color: var(--err); }
+
+.paginacao { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
+
+.vazio { padding: 24px; text-align: center; color: var(--muted); }
+
+footer { color: var(--muted); font-size: .8rem; padding-block: 24px; border-top: 1px solid var(--border); }

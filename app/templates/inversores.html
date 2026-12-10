@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block titulo %}Inversores{% endblock %}
+{% block conteudo %}
+<h1>Inversores</h1>
+<p class="sub">Busca parametrizada: o texto digitado vai como parâmetro <code>%s</code>, nunca concatenado no SQL.</p>
+
+<form class="filtros" method="get">
+    <div>
+        <label for="cidade">Cidade</label>
+        <input id="cidade" name="cidade" value="{{ cidade }}" placeholder="Ex.: Contagem">
+    </div>
+    <div>
+        <label for="status">Status</label>
+        <select id="status" name="status">
+            <option value="">Todos</option>
+            {% for s in opcoes_status %}<option value="{{ s }}" {{ 'selected' if s == status }}>{{ s }}</option>{% endfor %}
+        </select>
+    </div>
+    <button type="submit">Filtrar</button>
+</form>
+
+<div class="painel tabela-wrap">
+    <table class="responsiva">
+        <thead><tr>
+            <th>Nº de série</th><th>Equipamento</th><th>Cliente / usina</th><th>Cidade</th>
+            <th>Instalação</th><th>Status</th><th class="num">Dias s/ visita</th>
+        </tr></thead>
+        <tbody>
+        {% for i in itens %}
+            <tr>
+                <td data-label="Nº de série" class="mono">{{ i.numero_serie }}</td>
+                <td data-label="Equipamento">{{ i.marca }} {{ i.modelo }} <small class="sub">({{ i.potencia_nominal_kw }} kW)</small></td>
+                <td data-label="Cliente / usina">{{ i.cliente }}<br><small class="sub">{{ i.nome_usina }}</small></td>
+                <td data-label="Cidade">{{ i.cidade }}/{{ i.uf }}</td>
+                <td data-label="Instalação">{{ i.data_instalacao|data_br }}</td>
+                <td data-label="Status"><span class="tag {{ i.status }}">{{ i.status }}</span></td>
+                <td data-label="Dias s/ visita" class="num">{{ i.dias_sem_visita }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="7" class="vazio">Nenhum inversor encontrado.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+<p class="sub">{{ itens|length }} inversor(es).</p>
+{% endblock %}

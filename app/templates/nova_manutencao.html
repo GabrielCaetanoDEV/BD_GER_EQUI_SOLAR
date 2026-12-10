@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block titulo %}Registrar manutenção{% endblock %}
+{% block conteudo %}
+<h1>Registrar manutenção</h1>
+<p class="sub">Chama a procedure <code>sp_registrar_manutencao</code>: valida, insere e atualiza o status numa transação.</p>
+
+<form class="painel form-grade" method="post">
+    <div>
+        <label for="numero_serie">Inversor</label>
+        <select id="numero_serie" name="numero_serie" required>
+            <option value="">Selecione…</option>
+            {% for i in inversores %}
+                <option value="{{ i.numero_serie }}" {{ 'selected' if form.numero_serie == i.numero_serie }}>
+                    {{ i.numero_serie }} — {{ i.cliente }} ({{ i.nome_usina }})
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div>
+        <label for="id_tecnico">Técnico</label>
+        <select id="id_tecnico" name="id_tecnico" required>
+            <option value="">Selecione…</option>
+            {% for t in tecnicos %}
+                <option value="{{ t.id_tecnico }}" {{ 'selected' if form.id_tecnico == t.id_tecnico|string }}>{{ t.nome }} · {{ t.especialidade }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div>
+        <label for="data_servico">Data do serviço</label>
+        <input id="data_servico" name="data_servico" type="date" max="{{ hoje }}" value="{{ form.data_servico or hoje }}" required>
+    </div>
+    <div>
+        <label for="tipo">Tipo</label>
+        <select id="tipo" name="tipo" required>
+            {% for t in tipos %}<option value="{{ t }}" {{ 'selected' if form.tipo == t }}>{{ t }}</option>{% endfor %}
+        </select>
+    </div>
+    <div>
+        <label for="custo">Custo (R$)</label>
+        <input id="custo" name="custo" type="number" min="0" step="0.01" inputmode="decimal" value="{{ form.custo or '0.00' }}">
+    </div>
+    <div class="inteiro">
+        <label for="relatorio">Relatório técnico</label>
+        <textarea id="relatorio" name="relatorio" minlength="10" required
+                  placeholder="Descreva o que foi verificado/substituído…">{{ form.relatorio }}</textarea>
+    </div>
+    <div class="inteiro acoes">
+        <button type="submit">Salvar</button>
+        <a class="botao secundario" href="{{ url_for('lista_manutencoes') }}">Cancelar</a>
+    </div>
+</form>
+{% endblock %}
